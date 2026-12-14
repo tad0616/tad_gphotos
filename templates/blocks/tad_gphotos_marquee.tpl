@@ -81,24 +81,26 @@
         });
     </script>
 
-    <div id="google_photo_scrolldiv<{$block.album_sn}>">
-        <div id="GP_div<{$block.album_sn}>" class="GP_div">
-            <div id="GP_begin<{$block.album_sn}>">
-                <ul class="list-unstyled m-0 p-0">
-                    <{foreach from=$block.content item=data}>
-                        <li>
-                            <a href="<{$data.image_link|escape}>" data-photo="<{$data.image_link|escape}>" data-sn="<{$data.image_sn}>" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
-                                <img src="<{$data.image_url|escape}>" alt=""><span class="visually-hidden"><{if $data.image_description|default:false}><{$data.image_description|strip_tags|escape}><{else}><{$block.album_name|escape}><{/if}>（<{$smarty.const._MB_TAD_GPHOTOS_NEW_WINDOW}>）</span>
-                            </a>
-                        </li>
-                    <{/foreach}>
-                </ul>
+    <div class="mod-tad-gphotos">
+        <div id="google_photo_scrolldiv<{$block.album_sn}>">
+            <div id="GP_div<{$block.album_sn}>" class="GP_div">
+                <div id="GP_begin<{$block.album_sn}>">
+                    <ul class="list-unstyled m-0 p-0">
+                        <{foreach from=$block.content item=data}>
+                            <li>
+                                <a href="<{$data.image_link|escape}>" data-photo="<{$data.image_link|escape}>" data-sn="<{$data.image_sn}>" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+                                    <img src="<{$data.image_url|escape}>" alt=""><span class="visually-hidden"><{if $data.image_description|default:false}><{$data.image_description|strip_tags|escape}><{else}><{$block.album_name|escape}><{/if}>（<{$smarty.const._MB_TAD_GPHOTOS_NEW_WINDOW}>）</span>
+                                </a>
+                            </li>
+                        <{/foreach}>
+                    </ul>
+                </div>
+                <div id="GP_end<{$block.album_sn}>"></div>
             </div>
-            <div id="GP_end<{$block.album_sn}>"></div>
         </div>
-    </div>
-    <div class="d-flex justify-content-between align-items-center mt-2">
-        <button type="button" id="GP_toggle_<{$block.album_sn}>" class="btn btn-sm btn-outline-dark" aria-pressed="false"><{$smarty.const._MB_TAD_GPHOTOS_PAUSE}></button>
-        <a href="<{$xoops_url}>/modules/tad_gphotos/index.php?album_sn=<{$block.album_sn}>" class="btn btn-sm btn-outline-dark"><{$smarty.const._MB_TAD_GPHOTOS_MORE_PHOTOS}></a>
+        <div class="d-flex justify-content-between align-items-center mt-2">
+            <button type="button" id="GP_toggle_<{$block.album_sn}>" class="btn btn-sm btn-outline-dark" aria-pressed="false"><{$smarty.const._MB_TAD_GPHOTOS_PAUSE}></button>
+            <a href="<{$xoops_url}>/modules/tad_gphotos/index.php?album_sn=<{$block.album_sn}>" class="btn btn-sm btn-outline-dark"><{$smarty.const._MB_TAD_GPHOTOS_MORE_PHOTOS}></a>
+        </div>
     </div>
 <{/if}>

@@ -1,3 +1,11 @@
+tad_gphotos 3.3 (Released 2026-12-14)
+====================================
+1. Strengthened permission, ownership, CSRF token, and Google Photos URL validation
+2. Improved compatibility with PHP 8.3-8.5, XOOPS 2.7.4, Smarty 4/5, jQuery 4.0, and Bootstrap 5
+3. Replaced Wcag::amend() with AccessibilityFixer and enhanced WCAG 2.1 AAA accessibility
+4. Added secondary database indexes and optimized album and photo queries
+5. Redesigned frontend, admin, and block layouts with Bootstrap-Table and high-contrast themes
+
 tad_gphotos 3.2 (Released 2025-11-04)
 ====================================
 1. Fixed an issue where permissions were not checked when creating categories

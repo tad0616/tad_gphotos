@@ -34,6 +34,7 @@
     --mod-text: #1f2937;
     --mod-border: #e2e8f0;
     --mod-radius: 8px;
+    overflow-x: clip;
 }
 
 .mod-tad-gphotos .c {

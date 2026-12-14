@@ -1,7 +1,9 @@
-<{$toolbar|default:''}>
-<{if $now_op|default:false}>
-    <{include file="$xoops_rootpath/modules/tad_gphotos/templates/op_`$now_op`.tpl"}>
-<{/if}>
+<div class="mod-tad-gphotos">
+    <{$toolbar|default:''}>
+    <{if $now_op|default:false}>
+        <{include file="$xoops_rootpath/modules/tad_gphotos/templates/op_`$now_op`.tpl"}>
+    <{/if}>
+</div>
 
 <script type="text/javascript">
     document.addEventListener('DOMContentLoaded', function(){
