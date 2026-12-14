@@ -1,4 +1,4 @@
-<div class="container-fluid">
+<div class="container-fluid mod-tad-gphotos mod-tad-gphotos-admin py-2">
     <{include file="$xoops_rootpath/modules/tad_gphotos/templates/op_`$now_op`.tpl"}>
 </div>
 

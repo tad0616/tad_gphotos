@@ -1,173 +1,461 @@
-.c {
+/* =========================================================
+ * Tad Gphotos 模組專屬樣式（嚴格限定於 .mod-tad-gphotos）
+ * 前台：campus-fresh + 松柏墨綠（WCAG 2.1 AAA ≥ 7:1）
+ * 後台：modern-clean + 青黛深藍（WCAG 2.1 AAA ≥ 7:1）
+ * ========================================================= */
+
+.mod-tad-gphotos {
+    --mod-primary: #14532d;
+    --mod-primary-hover: #0f3f22;
+    --mod-panel-bg: #f6f9f6;
+    --mod-panel-accent: #e6f0e9;
+    --mod-muted: #46534a;
+    --mod-text: #1c2420;
+    --mod-border: #d5e0d8;
+    --mod-surface: #ffffff;
+    --mod-radius: 12px;
+    --mod-danger: #8b0000;
+    --mod-danger-hover: #6e0000;
+    --mod-info: #0f5257;
+    --mod-info-hover: #0a3b3f;
+    --mod-warning: #ffc107;
+    --mod-warning-hover: #e5ad06;
+    --mod-success: #0f5132;
+    --mod-warn-text: #7a2e0e;
+    color: var(--mod-text);
+}
+
+.mod-tad-gphotos.mod-tad-gphotos-admin {
+    --mod-primary: #0a3d91;
+    --mod-primary-hover: #08306f;
+    --mod-panel-bg: #f8f9fa;
+    --mod-panel-accent: #eaf0fa;
+    --mod-muted: #4d4d4d;
+    --mod-text: #1f2937;
+    --mod-border: #e2e8f0;
+    --mod-radius: 8px;
+}
+
+.mod-tad-gphotos .c {
     text-align: center;
     vertical-align: middle !important;
 }
 
-.m {
+.mod-tad-gphotos .m {
     vertical-align: middle !important;
 }
 
-h1.my,
-h2.my,
-h1>span.my,
-h2>span.my {
-    padding: 6px;
-    /* 離標題邊框距離 */
-    text-align: left;
-    /* 文字靠左 */
-    font-weight: normal;
-    /* 不要粗體 */
-    font-family: HanWangMingBlack, JfOpenhuninn, 'Noto Sans TC', Mamelon;
-    /* 字型 */
-    background: -webkit-linear-gradient(rgb(89, 112, 134), rgb(33, 51, 51));
-    /* 漸層顏色 */
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-
+/* 頁首工具列（低框線、清晰左右對齊） */
+.mod-tad-gphotos .mod-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
 }
 
-h3.my,
-h4.my,
-h5.my,
-h3>span.my,
-h4>span.my,
-h5>span.my {
-    padding: 6px;
-    /* 離標題邊框距離 */
-    text-align: left;
-    /* 文字靠左 */
-    font-weight: normal;
-    /* 不要粗體 */
-    font-family: JfOpenhuninn, 'Noto Sans TC', Mamelon;
-    /* 字型 */
-    background: -webkit-linear-gradient(rgb(126, 92, 64), rgb(92, 41, 56));
-    /* 漸層顏色 */
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+.mod-tad-gphotos .mod-header-title {
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--mod-primary);
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
 }
 
-.my-title {
-    padding: 6px;
-    /* 離標題邊框距離 */
-    text-align: left;
-    /* 文字靠左 */
-    font-weight: normal;
-    /* 不要粗體 */
-    font-family: JfOpenhuninn, 'Noto Sans TC', Mamelon;
-    color: #3a322e;
+.mod-tad-gphotos .mod-header-title a {
+    color: var(--mod-primary);
+    text-decoration: none;
 }
 
-.my-border {
-    padding: 12px 20px;
-    border: 1px solid rgb(225, 225, 225);
-    border-radius: 8px;
-    background: rgb(245, 245, 245);
-    /* box-shadow: 0px 0px 6px 1px rgba(37, 37, 37, 0.2); */
-    margin: 10px auto;
+.mod-tad-gphotos .mod-header-title a:hover,
+.mod-tad-gphotos .mod-header-title a:focus-visible {
+    text-decoration: underline;
 }
 
-.my-sm-border {
-    padding: 6px 10px 8px 10px;
-    border: 1px solid rgb(225, 225, 225);
-    border-radius: 4px;
-    background: rgb(245, 245, 245);
-    margin: 10px auto;
+.mod-tad-gphotos .mod-count-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--mod-primary);
+    background-color: var(--mod-panel-accent);
+    border-radius: 999px;
 }
 
-.tad-gphotos-help ol {
+.mod-tad-gphotos .mod-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* 無外框淺色圓角面板（側欄樹狀分類、表單區、說明區） */
+.mod-tad-gphotos .mod-panel {
+    background-color: var(--mod-panel-bg);
+    border-radius: var(--mod-radius);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.mod-tad-gphotos .mod-panel-title {
+    margin: 0 0 0.75rem 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--mod-primary);
+}
+
+.mod-tad-gphotos .mod-desc-panel {
+    background-color: var(--mod-panel-bg);
+    border-left: 4px solid var(--mod-primary);
+    border-radius: 0.375rem;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--mod-text);
+}
+
+.mod-tad-gphotos .mod-warn-note {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--mod-warn-text);
+}
+
+.mod-tad-gphotos .mod-empty-state {
+    background-color: var(--mod-panel-bg);
+    border-radius: var(--mod-radius);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    color: var(--mod-muted);
+    margin: 1rem 0;
+}
+
+.mod-tad-gphotos .tad-gphotos-subtext {
+    color: var(--mod-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* 無障礙 AAA 按鈕（44x44 觸控目標、垂直水平置中、高對比） */
+.mod-tad-gphotos .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-height: 44px;
+    min-width: 44px;
+    line-height: 1.25;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.95rem;
+    text-decoration: none !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.mod-tad-gphotos .btn-sm {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.875rem;
+}
+
+.mod-tad-gphotos .btn-primary,
+.mod-tad-gphotos a.btn-primary {
+    background-color: var(--mod-primary);
+    border-color: var(--mod-primary);
+    color: #ffffff !important;
+}
+
+.mod-tad-gphotos .btn-primary:hover,
+.mod-tad-gphotos .btn-primary:focus-visible {
+    background-color: var(--mod-primary-hover);
+    border-color: var(--mod-primary-hover);
+    color: #ffffff !important;
+}
+
+.mod-tad-gphotos .btn-info,
+.mod-tad-gphotos a.btn-info {
+    background-color: var(--mod-info);
+    border-color: var(--mod-info);
+    color: #ffffff !important;
+}
+
+.mod-tad-gphotos .btn-info:hover,
+.mod-tad-gphotos .btn-info:focus-visible {
+    background-color: var(--mod-info-hover);
+    border-color: var(--mod-info-hover);
+    color: #ffffff !important;
+}
+
+.mod-tad-gphotos .btn-danger,
+.mod-tad-gphotos a.btn-danger {
+    background-color: var(--mod-danger);
+    border-color: var(--mod-danger);
+    color: #ffffff !important;
+}
+
+.mod-tad-gphotos .btn-danger:hover,
+.mod-tad-gphotos .btn-danger:focus-visible {
+    background-color: var(--mod-danger-hover);
+    border-color: var(--mod-danger-hover);
+    color: #ffffff !important;
+}
+
+.mod-tad-gphotos .btn-warning,
+.mod-tad-gphotos a.btn-warning {
+    background-color: var(--mod-warning);
+    border-color: var(--mod-warning);
+    color: #1a1a1a !important;
+}
+
+.mod-tad-gphotos .btn-warning:hover,
+.mod-tad-gphotos .btn-warning:focus-visible {
+    background-color: var(--mod-warning-hover);
+    border-color: var(--mod-warning-hover);
+    color: #1a1a1a !important;
+}
+
+.mod-tad-gphotos .btn-outline-dark,
+.mod-tad-gphotos a.btn-outline-dark {
+    background-color: #ffffff;
+    border-color: #374151;
+    color: #111827 !important;
+}
+
+.mod-tad-gphotos .btn-outline-dark:hover,
+.mod-tad-gphotos .btn-outline-dark:focus-visible {
+    background-color: #1f2937;
+    border-color: #1f2937;
+    color: #ffffff !important;
+}
+
+.mod-tad-gphotos a:focus-visible,
+.mod-tad-gphotos button:focus-visible,
+.mod-tad-gphotos input:focus-visible,
+.mod-tad-gphotos select:focus-visible,
+.mod-tad-gphotos textarea:focus-visible {
+    outline: 3px solid var(--mod-primary);
+    outline-offset: 2px;
+}
+
+/* 清爽低框線 Bootstrap-Table */
+.mod-tad-gphotos .bootstrap-table .fixed-table-container {
+    border: none !important;
+}
+
+.mod-tad-gphotos .bootstrap-table .fixed-table-container .table {
+    border-collapse: collapse;
+    margin-bottom: 0;
+}
+
+.mod-tad-gphotos .bootstrap-table .fixed-table-container .table th,
+.mod-tad-gphotos .bootstrap-table .fixed-table-container .table td {
+    border-left: none !important;
+    border-right: none !important;
+    border-color: var(--mod-border);
+    vertical-align: middle;
+    padding: 0.75rem 0.85rem;
+}
+
+.mod-tad-gphotos .bootstrap-table .fixed-table-container .table thead th {
+    background-color: var(--mod-panel-bg);
+    color: var(--mod-text);
+    font-weight: 700;
+    border-top: none;
+    border-bottom: 2px solid var(--mod-border);
+}
+
+.mod-tad-gphotos .bootstrap-table .fixed-table-container .table tbody tr:hover {
+    background-color: var(--mod-panel-bg);
+}
+
+.mod-tad-gphotos .bootstrap-table .fixed-table-toolbar .search input {
+    min-height: 44px;
+    border-radius: 0.5rem;
+    border-color: var(--mod-border);
+}
+
+.mod-tad-gphotos .mod-album-link {
+    color: var(--mod-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.mod-tad-gphotos .mod-album-link:hover,
+.mod-tad-gphotos .mod-album-link:focus-visible {
+    text-decoration: underline;
+}
+
+/* 表單操作列與說明清單 */
+.mod-tad-gphotos .bar {
+    text-align: center;
+    margin: 2rem auto 1rem;
+}
+
+.mod-tad-gphotos .tad-gphotos-help {
+    background-color: var(--mod-panel-bg);
+    border: 1px solid var(--mod-border);
+    border-left: 4px solid var(--mod-info);
+    border-radius: var(--mod-radius);
+    color: var(--mod-text);
+    padding: 1rem 1.25rem;
+}
+
+.mod-tad-gphotos .tad-gphotos-help ol {
     list-style-type: decimal;
     list-style-position: outside;
-    padding-left: 20px;
+    padding-left: 1.25rem;
+    margin-bottom: 0;
+    line-height: 1.75;
 }
 
-.tad-gphotos-help ul {
+.mod-tad-gphotos .tad-gphotos-help ul {
     list-style-type: disc;
     list-style-position: outside;
-    padding-left: 20px;
+    padding-left: 1.25rem;
 }
 
-.tad-gphotos-subtext {
-    color: #495057;
-}
-
+/* Bootstrap 5 Tooltip 高對比樣式 */
 .tooltip-inner {
     max-width: 600px;
     font-size: 0.95em;
-    background-color: #6b093a;
+    background-color: #1f2937;
     color: #ffffff;
-    box-shadow: 2px 2px 5px 0px rgba(0, 0, 0, 0.5);
-    line-height: 1.8;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    line-height: 1.65;
 }
 
 .tooltip.bs-tooltip-end .tooltip-arrow::before {
-    border-right-color: #6b093a !important;
+    border-right-color: #1f2937 !important;
 }
 
 .tooltip.bs-tooltip-start .tooltip-arrow::before {
-    border-left-color: #6b093a !important;
+    border-left-color: #1f2937 !important;
 }
 
 .tooltip.bs-tooltip-bottom .tooltip-arrow::before {
-    border-bottom-color: #6b093a !important;
+    border-bottom-color: #1f2937 !important;
 }
 
 .tooltip.bs-tooltip-top .tooltip-arrow::before {
-    border-top-color: #6b093a !important;
+    border-top-color: #1f2937 !important;
 }
 
-.bar {
-    text-align: center;
-    margin: 3em auto;
+/* 前台分類與相簿拍立得卡片（溫潤質感、高對比文字） */
+.mod-tad-gphotos .mod-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
 }
 
-.thumb-cate-img {
+.mod-tad-gphotos .thumb-cate-img {
     object-fit: cover;
-    padding: 0px;
-    background-color: rgb(212, 212, 212);
+    padding: 0;
+    background-color: #e5ebe7;
+    border-radius: 6px;
 }
 
-.thumb-img {
+.mod-tad-gphotos .thumb-img {
     width: 100%;
     height: 150px;
     object-fit: cover;
-    padding: 0px;
-    background-color: rgb(212, 212, 212);
+    padding: 0;
+    background-color: #e5ebe7;
+    display: block;
 }
 
-div.polaroid-cate {
-    display: inline-block;
+.mod-tad-gphotos div.polaroid-cate {
+    display: inline-flex;
+    flex-direction: column;
     width: 220px;
     height: 190px;
-    margin: 10px 10px;
-    padding: 0px;
-    background-color: #f7d337;
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    margin: 10px;
+    padding: 0;
+    background-color: var(--mod-panel-accent);
+    border: 1px solid var(--mod-border);
+    border-top: 4px solid var(--mod-primary);
+    border-radius: var(--mod-radius);
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15, 35, 25, 0.08);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-div.polaroid {
-    display: inline-block;
+.mod-tad-gphotos div.polaroid {
+    display: inline-flex;
+    flex-direction: column;
     width: 220px;
     height: 190px;
-    margin: 10px 10px;
-    padding: 0px;
-    background-color: white;
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    margin: 10px;
+    padding: 0;
+    background-color: var(--mod-surface);
+    border: 1px solid var(--mod-border);
+    border-radius: var(--mod-radius);
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15, 35, 25, 0.08);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-div.polaroid-container {
+.mod-tad-gphotos div.polaroid-cate:hover,
+.mod-tad-gphotos div.polaroid:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 35, 25, 0.14);
+}
+
+.mod-tad-gphotos div.polaroid-container {
     text-align: center;
-    padding: 0px 20px;
+    padding: 0.35rem 0.75rem;
     white-space: nowrap;
     overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-div.polaroid-container>p {
+.mod-tad-gphotos div.polaroid-container a {
+    color: var(--mod-primary);
+    font-weight: 700;
+    text-decoration: none;
     overflow: hidden;
-    min-height: 2rem;
+    text-overflow: ellipsis;
+    display: block;
+    width: 100%;
+}
+
+.mod-tad-gphotos div.polaroid-container a:hover,
+.mod-tad-gphotos div.polaroid-container a:focus-visible {
+    text-decoration: underline;
+}
+
+.mod-tad-gphotos div.polaroid-container > p {
+    margin: 0;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-height: 1.5rem;
+    line-height: 1.5;
+    color: var(--mod-text);
+    font-weight: 500;
     cursor: text;
 }
 
+.mod-tad-gphotos .mod-status-msg {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--mod-success);
+    margin-bottom: 0.5rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
+    .mod-tad-gphotos div.polaroid-cate,
+    .mod-tad-gphotos div.polaroid,
+    .mod-tad-gphotos .btn {
+        transition: none !important;
+        transform: none !important;
+    }
     *, *::before, *::after {
         scroll-behavior: auto !important;
     }

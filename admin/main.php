@@ -1,5 +1,6 @@
 <?php
 use Xmf\Request;
+use XoopsModules\Tadtools\BootstrapTable;
 use XoopsModules\Tadtools\CategoryHelper;
 use XoopsModules\Tadtools\SweetAlert2;
 use XoopsModules\Tadtools\Utility;
@@ -118,15 +119,10 @@ function list_tad_gphoto($csn = 0)
 
     $csn     = (int) $csn;
     $and_csn = !empty($csn) ? "AND `csn`={$csn}" : '';
-    $sql     = 'SELECT * FROM `' . $xoopsDB->prefix('tad_gphotos') . "` WHERE 1 {$and_csn} ORDER BY `album_sort`";
-    //getPageBar($原sql語法, 每頁顯示幾筆資料, 最多顯示幾個頁數選項);
-    $PageBar        = Utility::getPageBar($sql, 10, 10);
-    $bar            = $PageBar['bar'];
-    $sql            = $PageBar['sql'];
-    $total          = (int) $PageBar['total'];
-    $result         = $xoopsDB->query($sql) or Utility::web_error($sql, __FILE__, __LINE__);
-    $i              = 0;
-    $gphotos        = [];
+    $sql     = 'SELECT * FROM `' . $xoopsDB->prefix('tad_gphotos') . "` WHERE 1 {$and_csn} ORDER BY `album_sort`, `create_date` DESC";
+    $result  = $xoopsDB->query($sql) or Utility::web_error($sql, __FILE__, __LINE__);
+    $i       = 0;
+    $gphotos = [];
     $album_sns      = [];
     $categoryHelper = new CategoryHelper('tad_gphotos_cate', 'csn', 'of_csn', 'title');
     while (false !== ($data = $xoopsDB->fetchArray($result))) {
@@ -136,8 +132,9 @@ function list_tad_gphoto($csn = 0)
         $album_sns[]              = (int) $data['album_sn'];
         $i++;
     }
+    $total = count($gphotos);
 
-    // 批次統計本頁相簿相片數，避免 N+1 查詢
+    // 批次統計本分類相簿相片數，避免 N+1 查詢
     if (!empty($album_sns)) {
         $in_sql    = implode(',', array_unique($album_sns));
         $count_sql = 'SELECT `album_sn`, COUNT(*) AS `cnt` FROM `' . $xoopsDB->prefix('tad_gphotos_images') . "` WHERE `album_sn` IN ({$in_sql}) GROUP BY `album_sn`";
@@ -153,8 +150,10 @@ function list_tad_gphoto($csn = 0)
         }
     }
 
+    BootstrapTable::render(false, false, true);
+
     $xoopsTpl->assign('gphotos', $gphotos);
-    $xoopsTpl->assign('bar', $bar);
+    $xoopsTpl->assign('gphotos_count', $total);
     $xoopsTpl->assign('total', $total);
     $cate = '';
     if ($csn) {

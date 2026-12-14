@@ -28,10 +28,11 @@ if (!class_exists('XoopsModules\Tadtools\Utility')) {
 function tad_gphotos_thumbs($options)
 {
     global $xoopsDB, $xoTheme;
+    $mod_css_ver = @filemtime(XOOPS_ROOT_PATH . '/modules/tad_gphotos/css/module.css') ?: 1;
     if ($xoTheme) {
-        $xoTheme->addStylesheet('modules/tad_gphotos/css/module.css?t=' . time());
+        $xoTheme->addStylesheet('modules/tad_gphotos/css/module.css?v=' . $mod_css_ver);
     } else {
-        $block['css'] = '<link rel="stylesheet" href="' . XOOPS_URL . '/modules/tad_gphotos/css/module.css" type="text/css">';
+        $block['css'] = '<link rel="stylesheet" href="' . XOOPS_URL . '/modules/tad_gphotos/css/module.css?v=' . $mod_css_ver . '" type="text/css">';
     }
     // 排序欄位與方向白名單
     $allowed_order = ['image_sn', 'rand()'];

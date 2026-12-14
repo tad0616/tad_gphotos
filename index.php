@@ -110,7 +110,8 @@ $xoopsTpl->assign('toolbar', Utility::toolbar_bootstrap($interface_menu, false, 
 $xoopsTpl->assign('now_op', $op);
 $xoopsTpl->assign('tad_gphotos_adm', $tad_gphotos_adm);
 
-$xoTheme->addStylesheet('modules/tad_gphotos/css/module.css?t=' . time());
+$mod_css_ver = @filemtime(XOOPS_ROOT_PATH . '/modules/tad_gphotos/css/module.css') ?: 1;
+$xoTheme->addStylesheet('modules/tad_gphotos/css/module.css?v=' . $mod_css_ver);
 require_once XOOPS_ROOT_PATH . '/footer.php';
 
 /*-----------功能函數區--------------*/
