@@ -4,7 +4,11 @@
 <{/if}>
 
 <script type="text/javascript">
-    $(document).ready(function(){
-        $('[data-toggle="tooltip"]').tooltip();
+    document.addEventListener('DOMContentLoaded', function(){
+        if (window.bootstrap && window.bootstrap.Tooltip) {
+            document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function(el){
+                new bootstrap.Tooltip(el);
+            });
+        }
     });
 </script>

@@ -8,7 +8,9 @@ CREATE TABLE `tad_gphotos` (
   `album_counter` mediumint(8) unsigned NOT NULL COMMENT '相簿人氣',
   `uid` mediumint(9) unsigned NOT NULL DEFAULT '0' COMMENT '發布者',
   `create_date` datetime NOT NULL COMMENT '建立日期',
-  PRIMARY KEY (`album_sn`)
+  PRIMARY KEY (`album_sn`),
+  KEY `idx_csn_sort_date` (`csn`, `album_sort`, `create_date`),
+  KEY `idx_create_date` (`create_date`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 
@@ -20,7 +22,8 @@ CREATE TABLE `tad_gphotos_images` (
   `image_height` smallint(6) unsigned NOT NULL default '0' COMMENT '相片高度',
   `image_url` varchar(1000) NOT NULL default '' COMMENT '相片網址',
   `image_description` text NOT NULL COMMENT '相片說明',
-PRIMARY KEY  (`image_sn`)
+PRIMARY KEY  (`image_sn`),
+KEY `idx_album_sn` (`album_sn`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 
@@ -45,5 +48,6 @@ CREATE TABLE `tad_gphotos_cate` (
   `sort` smallint(5) unsigned NOT NULL default 0 ,
   `title` varchar(255) NOT NULL default '' ,
   `description` text NOT NULL ,
-  PRIMARY KEY  (`csn`)
+  PRIMARY KEY  (`csn`),
+  KEY `idx_of_csn_sort` (`of_csn`, `sort`)
 )ENGINE=MyISAM DEFAULT CHARSET=utf8;

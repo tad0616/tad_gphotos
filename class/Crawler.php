@@ -2,6 +2,8 @@
 
 namespace XoopsModules\Tad_gphotos;
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use GuzzleHttp\Client;
 
 class Crawler
@@ -46,31 +48,56 @@ class Crawler
 
     public function getAlbum($url)
     {
-        $response = $this->client->get($url, ['http_errors' => false]);
+        if (!Tools::is_valid_google_photos_url($url)) {
+            return false;
+        }
+
+        try {
+            $response = $this->client->get($url, [
+                'http_errors'     => false,
+                'timeout'         => 15,
+                'connect_timeout' => 10,
+                'allow_redirects' => false,
+            ]);
+        } catch (\Throwable $e) {
+            return false;
+        }
+
         if ($response->getStatusCode() !== 200) {
             return false;
         }
         $html = $response->getBody()->getContents();
 
         $re = '/<script class="ds:1" nonce="[^"]+">AF_initDataCallback\(\{[^<]+, data:([^<]+)\}\);<\/script>/m';
-        preg_match_all($re, $html, $matches, PREG_SET_ORDER, 0);
+        if (!preg_match_all($re, $html, $matches, PREG_SET_ORDER, 0) || empty($matches[0][1])) {
+            return false;
+        }
 
-        $json   = $matches[0][1];
-        $json   = str_replace(", sideChannel: {}", '', $json);
-        $data   = json_decode($json, true);
-        $images = array_map(function ($image) {
-            return [
-                'id' => $image[0],
+        $json = $matches[0][1];
+        $json = str_replace(", sideChannel: {}", '', $json);
+        $data = json_decode($json, true);
+        if (!is_array($data) || !isset($data[1]) || !is_array($data[1])) {
+            return false;
+        }
+
+        $images = [];
+        foreach ($data[1] as $image) {
+            if (!isset($image[0], $image[1][0], $image[1][1], $image[1][2])) {
+                continue;
+            }
+            $images[] = [
+                'id'     => (string) $image[0],
                 // default url
-                'url' => $image[1][0],
+                'url'    => (string) $image[1][0],
                 // max size
-                'width' => $image[1][1],
-                'height' => $image[1][2],
+                'width'  => (int) $image[1][1],
+                'height' => (int) $image[1][2],
             ];
-        }, $data[1]);
+        }
+
         $this->data = [
-            'id' => $data[3][0],
-            'name' => $data[3][1],
+            'id'     => (string) ($data[3][0] ?? ''),
+            'name'   => (string) ($data[3][1] ?? ''),
             'images' => $images,
         ];
         return $this->data;

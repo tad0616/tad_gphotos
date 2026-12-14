@@ -1,11 +1,13 @@
 <?php
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
 
+use Xmf\Request;
+use XoopsModules\Tadtools\AccessibilityFixer;
 use XoopsModules\Tadtools\CategoryHelper;
 use XoopsModules\Tadtools\CkEditor;
 use XoopsModules\Tadtools\FormValidator;
 use XoopsModules\Tadtools\TadDataCenter;
 use XoopsModules\Tadtools\Utility;
-use XoopsModules\Tadtools\Wcag;
 use XoopsModules\Tad_gphotos\Tools;
 
 /**
@@ -70,7 +72,8 @@ function get_tad_gphotos_cate_options($page = '', $mode = 'edit', $default_csn =
             $w       = ('admin' === $page) ? _MA_TADGPHOTOS_CATE_COUNT : _MD_TADGPHOTOS_CATE_COUNT;
             $counter = ' (' . sprintf($w, $count[$csn]) . ') ';
         }
-        $main .= "<option value='$csn' $selected>{$prefix}{$cate_title}{$counter}</option>";
+        $safe_title = htmlspecialchars((string) $cate_title, ENT_QUOTES, 'UTF-8');
+        $main .= "<option value='{$csn}' $selected>{$prefix}{$safe_title}{$counter}</option>";
         $main .= get_tad_gphotos_cate_options($page, $mode, $default_csn, $default_of_csn, $unselect_level, $csn, $level);
     }
 
@@ -96,7 +99,7 @@ function tad_gphotos_cate_form($csn = '')
     //預設值設定
 
     //設定「csn」欄位預設值
-    $csn = !empty($csn) ? $csn : $DBV['csn'];
+    $csn = !empty($csn) ? (int) $csn : (int) ($DBV['csn'] ?? 0);
     $xoopsTpl->assign('csn', $csn);
 
     //設定「of_csn」欄位預設值
@@ -130,6 +133,9 @@ function tad_gphotos_cate_form($csn = '')
     $ck->setHeight(200);
     $editor = $ck->render();
     $xoopsTpl->assign('editor', $editor);
+
+    //加入Token安全機制
+    $xoopsTpl->assign('token_form', $GLOBALS['xoopsSecurity']->getTokenHTML());
 }
 
 //自動取得新排序
@@ -149,10 +155,18 @@ function insert_tad_gphotos_cate()
 {
     global $xoopsDB;
 
-    $title       = (string) $_POST['title'];
-    $description = Wcag::amend($_POST['description']);
-    $of_csn      = (int) $_POST['of_csn'];
-    $sort        = (int) $_POST['sort'];
+    Tools::chk_permission();
+
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !$GLOBALS['xoopsSecurity']->check()) {
+        $error = implode('<br>', $GLOBALS['xoopsSecurity']->getErrors());
+        redirect_header($_SERVER['PHP_SELF'], 3, $error ?: _TAD_PERMISSION_DENIED);
+        exit;
+    }
+
+    $title       = Request::getString('title', '', 'POST');
+    $description = AccessibilityFixer::of((string) Request::getText('description', '', 'POST'));
+    $of_csn      = Request::getInt('of_csn', 0, 'POST');
+    $sort        = Request::getInt('sort', 0, 'POST');
 
     $sql = 'INSERT INTO `' . $xoopsDB->prefix('tad_gphotos_cate') . '` (`of_csn`, `title`, `sort`, `description`) VALUES (?, ?, ?, ?)';
     Utility::query($sql, 'isis', [$of_csn, $title, $sort, $description]) or Utility::web_error($sql, __FILE__, __LINE__);
@@ -171,10 +185,19 @@ function update_tad_gphotos_cate($csn = '')
 {
     global $xoopsDB;
 
-    $title       = (string) $_POST['title'];
-    $description = Wcag::amend($_POST['description']);
-    $of_csn      = (int) $_POST['of_csn'];
-    $sort        = (int) $_POST['sort'];
+    Tools::chk_permission();
+
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !$GLOBALS['xoopsSecurity']->check()) {
+        $error = implode('<br>', $GLOBALS['xoopsSecurity']->getErrors());
+        redirect_header($_SERVER['PHP_SELF'], 3, $error ?: _TAD_PERMISSION_DENIED);
+        exit;
+    }
+
+    $csn         = (int) $csn;
+    $title       = Request::getString('title', '', 'POST');
+    $description = AccessibilityFixer::of((string) Request::getText('description', '', 'POST'));
+    $of_csn      = Request::getInt('of_csn', 0, 'POST');
+    $sort        = Request::getInt('sort', 0, 'POST');
 
     $sql = 'UPDATE `' . $xoopsDB->prefix('tad_gphotos_cate') . '` SET `of_csn` =?, `title` =?, `sort` =?, `description` =? WHERE `csn` =?';
     Utility::query($sql, 'isisi', [$of_csn, $title, $sort, $description, $csn]) or Utility::web_error($sql, __FILE__, __LINE__);
@@ -190,12 +213,19 @@ function delete_tad_gphotos($album_sn = '')
 {
     global $xoopsDB;
 
-    //判斷目前使用者是否有：建立相簿
-    Tools::chk_permission();
-
+    $album_sn = (int) $album_sn;
     if (empty($album_sn)) {
         return;
     }
+
+    // 查詢相簿擁有者並驗證管理員或擁有者權限
+    $sql    = 'SELECT `uid` FROM `' . $xoopsDB->prefix('tad_gphotos') . '` WHERE `album_sn` = ?';
+    $result = Utility::query($sql, 'i', [$album_sn]) or Utility::web_error($sql, __FILE__, __LINE__);
+    $row    = $xoopsDB->fetchArray($result);
+    if (!$row) {
+        return;
+    }
+    Tools::can_manage_album($row['uid']);
 
     delete_tad_gphotos_images($album_sn);
 
@@ -211,6 +241,7 @@ function delete_tad_gphotos_images($album_sn = '')
     //判斷目前使用者是否有：建立相簿
     Tools::chk_permission();
 
+    $album_sn = (int) $album_sn;
     if (empty($album_sn)) {
         return;
     }

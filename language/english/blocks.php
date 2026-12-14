@@ -39,3 +39,8 @@ define('_MB_TAD_GPHOTOS_LATEST_ALBUM', 'Latest Albums');
 
 define('_MB_TAD_GPHOTOS_THUMBS_OWIDTH', 'Thin Width');
 define('_MB_TAD_GPHOTOS_THUMBS_OHEIGHT', 'Thin Height');
+define('_MB_TAD_GPHOTOS_MORE_ALBUMS', 'View more albums');
+define('_MB_TAD_GPHOTOS_MORE_PHOTOS', 'View all photos in this album');
+define('_MB_TAD_GPHOTOS_NEW_WINDOW', 'opens in new window');
+define('_MB_TAD_GPHOTOS_PAUSE', 'Pause marquee');
+define('_MB_TAD_GPHOTOS_PLAY', 'Play marquee');

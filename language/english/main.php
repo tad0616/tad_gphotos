@@ -27,7 +27,7 @@ define('_MD_TADGPHOTOS_ALBUM_NAME', 'Album Name');
 define('_MD_TADGPHOTOS_ALBUM_NAME_HELP', '(Do not fill, will automatically crawl)');
 define('_MD_TADGPHOTOS_ALBUM_URL', 'Photo Album URL');
 define('_MD_TADGPHOTOS_ALBUM_URL_DEMO', 'https://photos.google.com/share/xxxx?key=xxxx');
-define('_MD_TADGPHOTOS_ALBUM_URL_HEPL', '<ol><li>Please connect to <a href="https://photos.google.com/albums" target="_blank">Google Photos</a></li> ><li>If there is no album in it, please click “+Create” above and select “Shared Album” to create it.</li><li>If there is already an album, but not “Shared Album” Please enter the album first, click on the icon in the upper right corner: <br><img src="images/setup0.png" class="img-fluid img-responsive" style="margin-bottom:10px;"></li><li>Click "Options", then turn on sharing:<br><img src="images/setup.png" class="img-fluid img-responsive" style="margin-bottom:10px;"></li><li>At this point, the URL should be in the format  <strong style="background: #fcffe5;padding:4px 8px;border:1px solid gray;">https: //photos.google.com/<span style="color:red;">share</span>/photo album ID<span style="color:red;">?key=</span>photobook key </strong> It\'s correct</li><li>Up to 300 photos at a time, so if more than 300 photos in the album are split into the second album.</li></ol>');
+define('_MD_TADGPHOTOS_ALBUM_URL_HEPL', '<ol><li>Please connect to <a href="https://photos.google.com/albums" target="_blank" rel="noopener noreferrer">Google Photos (opens in new window)</a></li><li>If there is no album in it, please click "+Create" above and select "Shared Album" to create it.</li><li>If there is already an album, but not "Shared Album", please enter the album first and click the icon in the upper right corner: <br><img src="images/setup0.png" alt="Click the menu icon in the upper right corner" class="img-fluid" style="margin-bottom:10px;"></li><li>Click "Options", then turn on sharing:<br><img src="images/setup.png" alt="Enable album sharing options" class="img-fluid" style="margin-bottom:10px;"></li><li>At this point, the URL should be in the format <strong style="background: #fcffe5;padding:4px 8px;border:1px solid #595959;">https://photos.google.com/<span style="color:#a80000;">share</span>/album-ID<span style="color:#a80000;">?key=</span>album-key</strong></li><li>Up to 300 photos at a time, so if there are more than 300 photos in the album, split them into a second album.</li></ol>');
 define('_MD_TADGPHOTOS_UID', 'Publisher');
 define('_MD_TADGPHOTOS_CREATE_DATE', 'Create Date');
 define('_MD_TADGPHOTOS_ALBUM_SN', 'Photo Album Number');
@@ -64,3 +64,8 @@ define('_MD_TADGPHOTOS_URL_ALERT', 'Please do not use "https://photos.app.goo.gl
 define('_MD_TADGPHOTOS_SORT', 'Album sorting method');
 define('_MD_TADGPHOTOS_SORT_BY_TITLE', 'sort by album name');
 define('_MD_TADGPHOTOS_SORT_BY_CUSTOM', 'Sort by manual drag and drop');
+define('_MD_TADGPHOTOS_NEW_WINDOW', 'opens in new window');
+define('_MD_TADGPHOTOS_INVALID_URL', 'Invalid album URL. Please use a full public https://photos.google.com/share/ URL.');
+define('_MD_TADGPHOTOS_CRAWL_FAIL', 'Unable to fetch the Google Photos album. Please verify the URL is public and accessible.');
+define('_MD_TADGPHOTOS_ALBUM_NOT_FOUND', 'The specified album was not found.');
+define('_MD_TADGPHOTOS_PHOTO_OF', 'Photo of %s');

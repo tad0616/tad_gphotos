@@ -1,12 +1,16 @@
 <?php
+use Xmf\Request;
 use XoopsModules\Tadtools\Utility;
 /*-----------引入檔案區--------------*/
 require dirname(dirname(dirname(__DIR__))) . '/include/cp_header.php';
 // 關閉除錯訊息
-header('HTTP/1.1 200 OK');
 $xoopsLogger->activated = false;
-$of_csn = (int) (str_replace('node-_', '', $_POST['of_csn']));
-$csn = (int) (str_replace('node-_', '', $_POST['csn']));
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    exit(_TAD_PERMISSION_DENIED);
+}
+$of_csn = (int) str_replace('node-_', '', Request::getString('of_csn', '', 'POST'));
+$csn    = (int) str_replace('node-_', '', Request::getString('csn', '', 'POST'));
 
 if ($of_csn == $csn) {
     die(_MA_TREETABLE_MOVE_ERROR1 . '(' . date('Y-m-d H:i:s') . ')');

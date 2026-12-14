@@ -1,4 +1,6 @@
 <?php
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Tad_gphotos\Update;
 
 if (!class_exists('XoopsModules\Tad_gphotos\Update')) {
@@ -39,5 +41,9 @@ function xoops_module_update_tad_gphotos($module, $old_version)
     if (Update::chk_dc_sort()) {
         Update::go_dc_sort();
     }
+
+    // 補建常用查詢次要索引
+    Update::go_indexes();
+
     return true;
 }

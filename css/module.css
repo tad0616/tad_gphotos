@@ -74,40 +74,45 @@ h5>span.my {
     margin: 10px auto;
 }
 
-ol {
+.tad-gphotos-help ol {
     list-style-type: decimal;
     list-style-position: outside;
     padding-left: 20px;
 }
 
-ul {
+.tad-gphotos-help ul {
     list-style-type: disc;
     list-style-position: outside;
     padding-left: 20px;
 }
 
+.tad-gphotos-subtext {
+    color: #495057;
+}
+
 .tooltip-inner {
     max-width: 600px;
     font-size: 0.95em;
-    background-color: #830d48;
+    background-color: #6b093a;
+    color: #ffffff;
     box-shadow: 2px 2px 5px 0px rgba(0, 0, 0, 0.5);
     line-height: 1.8;
 }
 
-.tooltip.bs-tooltip-right .arrow:before {
-    border-right-color: #830d48 !important;
+.tooltip.bs-tooltip-end .tooltip-arrow::before {
+    border-right-color: #6b093a !important;
 }
 
-.tooltip.bs-tooltip-left .arrow:before {
-    border-left-color: #830d48 !important;
+.tooltip.bs-tooltip-start .tooltip-arrow::before {
+    border-left-color: #6b093a !important;
 }
 
-.tooltip.bs-tooltip-bottom .arrow:before {
-    border-bottom-color: #830d48 !important;
+.tooltip.bs-tooltip-bottom .tooltip-arrow::before {
+    border-bottom-color: #6b093a !important;
 }
 
-.tooltip.bs-tooltip-top .arrow:before {
-    border-top-color: #830d48 !important;
+.tooltip.bs-tooltip-top .tooltip-arrow::before {
+    border-top-color: #6b093a !important;
 }
 
 .bar {
@@ -158,6 +163,12 @@ div.polaroid-container {
 
 div.polaroid-container>p {
     overflow: hidden;
-    height: 2rem;
+    min-height: 2rem;
     cursor: text;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+    }
 }

@@ -41,3 +41,8 @@ define('_MB_TAD_GPHOTOS_LATEST_ALBUM', '最新相簿');
 
 define('_MB_TAD_GPHOTOS_THUMBS_OWIDTH', '縮圖寬度');
 define('_MB_TAD_GPHOTOS_THUMBS_OHEIGHT', '縮圖高度');
+define('_MB_TAD_GPHOTOS_MORE_ALBUMS', '檢視更多相簿');
+define('_MB_TAD_GPHOTOS_MORE_PHOTOS', '檢視此相簿所有相片');
+define('_MB_TAD_GPHOTOS_NEW_WINDOW', '另開新視窗');
+define('_MB_TAD_GPHOTOS_PAUSE', '暫停輪播');
+define('_MB_TAD_GPHOTOS_PLAY', '播放輪播');

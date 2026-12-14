@@ -1,4 +1,6 @@
 <?php
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 /**
  * Tad Gphotos module
  *
@@ -23,7 +25,10 @@ function xoops_module_uninstall_tad_gphotos($module)
     global $xoopsDB;
     $date = date("Ymd");
 
-    rename(XOOPS_ROOT_PATH . "/uploads/tad_gphotos", XOOPS_ROOT_PATH . "/uploads/tad_gphotos_bak_{$date}");
+    $upload_dir = XOOPS_ROOT_PATH . "/uploads/tad_gphotos";
+    if (is_dir($upload_dir)) {
+        rename($upload_dir, XOOPS_ROOT_PATH . "/uploads/tad_gphotos_bak_{$date}");
+    }
 
     return true;
 }

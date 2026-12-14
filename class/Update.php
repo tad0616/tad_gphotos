@@ -1,6 +1,8 @@
 <?php
 namespace XoopsModules\Tad_gphotos;
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Tadtools\Utility;
 
 /**
@@ -90,6 +92,36 @@ class Update
         global $xoopsDB;
         $sql = 'ALTER TABLE ' . $xoopsDB->prefix('tad_gphotos') . ' ADD `csn` smallint(5) unsigned NOT NULL default 0';
         $xoopsDB->queryF($sql) or Utility::web_error($sql, __FILE__, __LINE__);
+    }
+
+    // 檢查指定資料表是否缺少索引
+    public static function chk_index($table, $index_name)
+    {
+        global $xoopsDB;
+        $sql    = 'SHOW INDEX FROM `' . $xoopsDB->prefix($table) . '` WHERE `Key_name` = ' . $xoopsDB->quoteString($index_name);
+        $result = $xoopsDB->query($sql);
+        if (!$result) {
+            return false;
+        }
+        return $xoopsDB->getRowsNum($result) === 0;
+    }
+
+    // 補建常用查詢次要索引
+    public static function go_indexes()
+    {
+        global $xoopsDB;
+        $indexes = [
+            ['tad_gphotos', 'idx_csn_sort_date', '(`csn`, `album_sort`, `create_date`)'],
+            ['tad_gphotos', 'idx_create_date', '(`create_date`)'],
+            ['tad_gphotos_images', 'idx_album_sn', '(`album_sn`)'],
+            ['tad_gphotos_cate', 'idx_of_csn_sort', '(`of_csn`, `sort`)'],
+        ];
+        foreach ($indexes as [$table, $index_name, $cols]) {
+            if (self::chk_index($table, $index_name)) {
+                $sql = 'ALTER TABLE `' . $xoopsDB->prefix($table) . '` ADD INDEX `' . $index_name . '` ' . $cols;
+                $xoopsDB->queryF($sql);
+            }
+        }
     }
 
 }
