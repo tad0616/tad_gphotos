@@ -1,7 +1,7 @@
 <{if $block.content|default:false}>
     <{$block.css|default:''}>
     <div class="mod-tad-gphotos">
-        <div id="tad_gphotos_thumbs_<{$block.album_sn}>" class="mod-grid">
+        <div id="tad_gphotos_thumbs_<{$block.album_sn}>" class="mod-grid mod-grid-center">
             <{foreach from=$block.content item=data}>
                 <div class="polaroid" style="width: <{$block.width}>px; height: <{$block.height}>px; margin: 8px;">
                     <a href="<{$data.image_link|escape}>" target="_blank" rel="noopener noreferrer" class="d-block text-decoration-none">

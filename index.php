@@ -151,9 +151,10 @@ function tad_gphotos_show_one($album_sn = '')
     }
 
     //過濾讀出的變數值
-    $raw_album_url = (string) $album_url;
+    // 正規化網址（移除多帳號登入的 /u/<序號>/ 段），不合法則不輸出連結
+    $raw_album_url = Tools::normalize_google_photos_url((string) $album_url);
     $album_name    = $myts->htmlSpecialChars($album_name);
-    $album_url     = Tools::is_valid_google_photos_url($raw_album_url) ? $myts->htmlSpecialChars($raw_album_url) : '';
+    $album_url     = $raw_album_url !== '' ? $myts->htmlSpecialChars($raw_album_url) : '';
 
     $can_manage = Tools::can_manage_album($uid, 'return');
 
@@ -417,7 +418,9 @@ function insert_tad_gphotos()
     $album_name = trim(Request::getString('album_name', '', 'POST'));
     $album_sort = $album_counter = 0;
 
-    if (!Tools::is_valid_google_photos_url($album_url)) {
+    // 正規化網址（移除多帳號登入的 /u/<序號>/ 段）後再擷取與儲存
+    $album_url = Tools::normalize_google_photos_url($album_url);
+    if ($album_url === '') {
         redirect_header($_SERVER['PHP_SELF'] . '?op=tad_gphotos_form&csn=' . $csn, 3, _MD_TADGPHOTOS_INVALID_URL);
         exit;
     }
@@ -498,7 +501,9 @@ function update_tad_gphotos($album_sn = '')
     $album_url  = trim(Request::getString('album_url', '', 'POST'));
     $csn        = Request::getInt('csn', 0, 'POST');
 
-    if (!Tools::is_valid_google_photos_url($album_url)) {
+    // 正規化網址（移除多帳號登入的 /u/<序號>/ 段）後再儲存
+    $album_url = Tools::normalize_google_photos_url($album_url);
+    if ($album_url === '') {
         redirect_header($_SERVER['PHP_SELF'] . '?op=tad_gphotos_form&album_sn=' . $album_sn, 3, _MD_TADGPHOTOS_INVALID_URL);
         exit;
     }
@@ -653,8 +658,9 @@ function re_get_tad_gphotos($album_sn)
     // 驗證管理員或該相簿擁有者權限
     Tools::can_manage_album($existing['uid']);
 
-    $album_url = (string) ($existing['album_url'] ?? '');
-    if (!Tools::is_valid_google_photos_url($album_url)) {
+    // 正規化網址（移除多帳號登入的 /u/<序號>/ 段）後再擷取
+    $album_url = Tools::normalize_google_photos_url((string) ($existing['album_url'] ?? ''));
+    if ($album_url === '') {
         redirect_header($_SERVER['PHP_SELF'] . '?album_sn=' . $album_sn, 3, _MD_TADGPHOTOS_INVALID_URL);
         exit;
     }

@@ -22,7 +22,7 @@ $modversion = array();
 
 //---模組基本資訊---//
 $modversion['name']        = _MI_TADGPHOTOS_NAME;
-$modversion['version']     = ($_SESSION['xoops_version'] ?? 0) >= 20511 ? '3.3.0-Stable' : '3.3';
+$modversion['version']     = ($_SESSION['xoops_version'] ?? 0) >= 20511 ? '3.4.0-Stable' : '3.4';
 $modversion['description'] = _MI_TADGPHOTOS_DESC;
 $modversion['author']      = _MI_TADGPHOTOS_AUTHOR;
 $modversion['credits']     = _MI_TADGPHOTOS_CREDITS;
@@ -32,7 +32,7 @@ $modversion['image']       = "images/logo.png";
 $modversion['dirname']     = basename(__DIR__);
 
 //---模組狀態資訊---//
-$modversion['release_date']        = '2026-12-14'; // release: 2026-12-14 v3.3
+$modversion['release_date']        = '2026-12-14'; // v3.4 尚未釋出，釋出時更新日期
 $modversion['module_website_url']  = 'https://www.tad0616.net';
 $modversion['module_website_name'] = _MI_TADGPHOTOS_AUTHOR_WEB;
 $modversion['module_status']       = 'release';

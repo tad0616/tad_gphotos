@@ -72,22 +72,45 @@ class Tools
     }
 
     /**
-     * 驗證是否為合法的 Google Photos 公開相簿連結（防 SSRF 與 javascript: XSS）
+     * 正規化 Google Photos 公開相簿連結
+     *
+     * 多帳號登入時，Google 會在路徑加上 /u/<帳號序號>/（例如 /u/1/share/...），
+     * 此處將其移除，統一成標準的 /share/... 格式；不合法的網址回傳空字串。
      */
-    public static function is_valid_google_photos_url($url): bool
+    public static function normalize_google_photos_url($url): string
     {
         $url = trim((string) $url);
         if ($url === '' || filter_var($url, FILTER_VALIDATE_URL) === false) {
-            return false;
+            return '';
         }
         $parts  = parse_url($url);
         $scheme = strtolower($parts['scheme'] ?? '');
         $host   = strtolower($parts['host'] ?? '');
         $path   = $parts['path'] ?? '';
 
-        return $scheme === 'https'
-            && $host === 'photos.google.com'
-            && str_starts_with($path, '/share/');
+        if ($scheme !== 'https' || $host !== 'photos.google.com') {
+            return '';
+        }
+        if (preg_match('#^/u/\d+(/share/.+)$#', $path, $matches)) {
+            $path = $matches[1];
+        }
+        if (!str_starts_with($path, '/share/')) {
+            return '';
+        }
+
+        $normalized = 'https://photos.google.com' . $path;
+        if (!empty($parts['query'])) {
+            $normalized .= '?' . $parts['query'];
+        }
+        return $normalized;
+    }
+
+    /**
+     * 驗證是否為合法的 Google Photos 公開相簿連結（防 SSRF 與 javascript: XSS）
+     */
+    public static function is_valid_google_photos_url($url): bool
+    {
+        return self::normalize_google_photos_url($url) !== '';
     }
 
 }

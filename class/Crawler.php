@@ -48,7 +48,9 @@ class Crawler
 
     public function getAlbum($url)
     {
-        if (!Tools::is_valid_google_photos_url($url)) {
+        // 正規化網址（移除多帳號登入的 /u/<序號>/ 段），不合法則不擷取
+        $url = Tools::normalize_google_photos_url($url);
+        if ($url === '') {
             return false;
         }
 

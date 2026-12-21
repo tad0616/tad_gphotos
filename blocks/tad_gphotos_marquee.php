@@ -2,6 +2,7 @@
 defined('XOOPS_ROOT_PATH') || exit('Restricted access');
 
 use XoopsModules\Tadtools\Utility;
+use XoopsModules\Tad_gphotos\Tools;
 if (!class_exists('XoopsModules\Tadtools\Utility')) {
     require XOOPS_ROOT_PATH . '/modules/tadtools/preloads/autoloader.php';
 }
@@ -61,7 +62,9 @@ function tad_gphotos_marquee($options)
         return $block;
     }
     list($album_sn, $album_url, $album_name) = $row;
-    $url_parts                               = explode('?key=', (string) $album_url, 2);
+    // 正規化網址（移除多帳號登入的 /u/<序號>/ 段），舊資料亦適用
+    $album_url                               = Tools::normalize_google_photos_url((string) $album_url);
+    $url_parts                               = explode('?key=', $album_url, 2);
     $url                                     = $url_parts[0] ?? '';
     $key                                     = $url_parts[1] ?? '';
 

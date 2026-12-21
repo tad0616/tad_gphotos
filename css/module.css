@@ -351,6 +351,11 @@
     align-items: flex-start;
 }
 
+/* 縮圖區塊整排居中，與相簿列表區塊一致 */
+.mod-tad-gphotos .mod-grid-center {
+    justify-content: center;
+}
+
 .mod-tad-gphotos .thumb-cate-img {
     object-fit: cover;
     padding: 0;
