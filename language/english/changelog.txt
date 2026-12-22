@@ -1,3 +1,8 @@
+tad_gphotos 3.4 (Released 2026-12-22)
+====================================
+1. Supported multi-account Google Photos URLs (/u/N/share/...), automatically normalized to standard share URLs when adding, editing, or re-fetching albums
+2. Fixed the "Google Photos Thumbnails" block not being centered, now aligned like the album list block
+
 tad_gphotos 3.3 (Released 2026-12-14)
 ====================================
 1. Strengthened permission, ownership, CSRF token, and Google Photos URL validation
