@@ -1,3 +1,7 @@
+tad_gphotos 3.5 (Released 2026-12-27)
+====================================
+1. Fixed "class not found" errors in the marquee and thumbnails blocks and shared functions on some pages
+
 tad_gphotos 3.4 (Released 2026-12-22)
 ====================================
 1. Supported multi-account Google Photos URLs (/u/N/share/...), automatically normalized to standard share URLs when adding, editing, or re-fetching albums
