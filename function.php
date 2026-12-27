@@ -10,6 +10,10 @@ use XoopsModules\Tadtools\TadDataCenter;
 use XoopsModules\Tadtools\Utility;
 use XoopsModules\Tad_gphotos\Tools;
 
+if (!class_exists('XoopsModules\Tad_gphotos\Tools')) {
+    require __DIR__ . '/preloads/autoloader.php';
+}
+
 /**
  * Tad Gphotos module
  *
