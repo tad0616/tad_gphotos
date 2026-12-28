@@ -363,6 +363,40 @@
     border-radius: 6px;
 }
 
+/* 分類封面拼圖：1 張滿版、2 張上下、3 張上二下一、4 張田字形 */
+.mod-tad-gphotos .cate-cover {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 3px;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 4px;
+}
+
+.mod-tad-gphotos .cate-cover-1 {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+}
+
+.mod-tad-gphotos .cate-cover-2 {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.mod-tad-gphotos .cate-cover-3 .thumb-cate-img:nth-child(3) {
+    grid-column: 1 / -1;
+}
+
+.mod-tad-gphotos .cate-cover .thumb-cate-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+}
+
 .mod-tad-gphotos .thumb-img {
     width: 100%;
     height: 150px;

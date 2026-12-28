@@ -8,42 +8,14 @@
                 <a href="index.php?csn=<{$cate.csn}>" class="d-block text-decoration-none">
                     <{if $cate.albums_num==0}>
                         <img src="https://imagefaker.access.mx.com/<{$config.polaroid_width}>x<{$img_height|default:''}>/?retina=1&amp;text=<{$smarty.const._MD_TADGPHOTOS_NO_ALBUM_YET|escape:'url'}>&amp;font=noto" style="width: <{$config.polaroid_width}>px; height: <{$img_height|default:''}>px;" class="thumb-cate-img" alt=""><span class="visually-hidden"><{$cate.title}>（<{$smarty.const._MD_TADGPHOTOS_NO_ALBUM_YET}>）</span>
-                    <{elseif $cate.albums_num==1}>
-                        <{if $cate.albums.1.image_url|default:false}>
-                            <img src="<{$cate.albums.1.image_url|escape}>" class="thumb-cate-img" style="margin:4px; width: <{$config.polaroid_width-8}>px; height: <{$img_height-8}>px;" alt=""><span class="visually-hidden"><{$cate.title}></span>
-                        <{/if}>
-                    <{elseif $cate.albums_num==2}>
-                        <{if $cate.albums.1.image_url|default:false}>
-                            <img src="<{$cate.albums.1.image_url|escape}>" class="thumb-cate-img" style="margin:4px 4px 3px 4px; width: <{$config.polaroid_width-8}>px; height: <{$img_height/2-6}>px;" alt="">
-                        <{/if}>
-                        <{if $cate.albums.2.image_url|default:false}>
-                            <img src="<{$cate.albums.2.image_url|escape}>" class="thumb-cate-img" style="margin:0px 4px 3px 4px; width: <{$config.polaroid_width-8}>px; height: <{$img_height/2-6}>px;" alt=""><br>
-                        <{/if}>
-                        <span class="visually-hidden"><{$cate.title}></span>
-                    <{elseif $cate.albums_num==3}>
-                        <{if $cate.albums.1.image_url|default:false}>
-                            <img src="<{$cate.albums.1.image_url|escape}>" class="thumb-cate-img" style="margin:4px 0px 3px 4px; width: <{$config.polaroid_width/2-6}>px; height: <{$img_height/2-6}>px;" alt="">
-                        <{/if}>
-                        <{if $cate.albums.2.image_url|default:false}>
-                            <img src="<{$cate.albums.2.image_url|escape}>" class="thumb-cate-img" style="margin:4px 3px 3px 0px; width: <{$config.polaroid_width/2-6}>px; height: <{$img_height/2-6}>px;" alt=""><br>
-                        <{/if}>
-                        <{if $cate.albums.3.image_url|default:false}>
-                            <img src="<{$cate.albums.3.image_url|escape}>" class="thumb-cate-img" style="margin:0px 4px 3px 4px; width: <{$config.polaroid_width-8}>px; height: <{$img_height/2-6}>px;" alt="">
-                        <{/if}>
-                        <span class="visually-hidden"><{$cate.title}></span>
-                    <{elseif $cate.albums_num>=4}>
-                        <{if $cate.albums.1.image_url|default:false}>
-                            <img src="<{$cate.albums.1.image_url|escape}>" class="thumb-cate-img" style="margin:4px 0px 3px 4px; width: <{$config.polaroid_width/2-7}>px; height: <{$img_height/2-7}>px;" alt="">
-                        <{/if}>
-                        <{if $cate.albums.2.image_url|default:false}>
-                            <img src="<{$cate.albums.2.image_url|escape}>" class="thumb-cate-img" style="margin:4px 3px 3px 0px; width: <{$config.polaroid_width/2-7}>px; height: <{$img_height/2-7}>px;" alt=""><br>
-                        <{/if}>
-                        <{if $cate.albums.3.image_url|default:false}>
-                            <img src="<{$cate.albums.3.image_url|escape}>" class="thumb-cate-img" style="margin:0px 0px 3px 4px; width: <{$config.polaroid_width/2-7}>px; height: <{$img_height/2-7}>px;" alt="">
-                        <{/if}>
-                        <{if $cate.albums.4.image_url|default:false}>
-                            <img src="<{$cate.albums.4.image_url|escape}>" class="thumb-cate-img" style="margin:0px 3px 3px 0px; width: <{$config.polaroid_width/2-7}>px; height: <{$img_height/2-7}>px;" alt="">
-                        <{/if}>
+                    <{else}>
+                        <span class="cate-cover cate-cover-<{if $cate.albums_num>=4}>4<{else}><{$cate.albums_num}><{/if}>" style="height: <{$img_height|default:''}>px;">
+                            <{foreach from=$cate.albums key=i item=album}>
+                                <{if $i<=4 && $album.image_url|default:false}>
+                                    <img src="<{$album.image_url|escape}>" class="thumb-cate-img" alt="">
+                                <{/if}>
+                            <{/foreach}>
+                        </span>
                         <span class="visually-hidden"><{$cate.title}></span>
                     <{/if}>
                 </a>
