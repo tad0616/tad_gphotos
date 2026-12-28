@@ -2,7 +2,9 @@
 defined('XOOPS_ROOT_PATH') || exit('Restricted access');
 
 use XoopsModules\Tad_gphotos\Update;
-
+if (!class_exists('XoopsModules\Tadtools\Utility') && defined('XOOPS_ROOT_PATH') && file_exists(XOOPS_ROOT_PATH . '/modules/tadtools/preloads/autoloader.php')) {
+    require_once XOOPS_ROOT_PATH . '/modules/tadtools/preloads/autoloader.php';
+}
 if (!class_exists('XoopsModules\Tad_gphotos\Update')) {
     require dirname(__DIR__) . '/preloads/autoloader.php';
 }

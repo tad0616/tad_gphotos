@@ -22,7 +22,7 @@ $modversion = array();
 
 //---模組基本資訊---//
 $modversion['name']        = _MI_TADGPHOTOS_NAME;
-$modversion['version']     = ($_SESSION['xoops_version'] ?? 0) >= 20511 ? '3.5.0-Stable' : '3.5';
+$modversion['version']     = ($_SESSION['xoops_version'] ?? 0) >= 20511 ? '3.6.0-Stable' : '3.6';
 $modversion['description'] = _MI_TADGPHOTOS_DESC;
 $modversion['author']      = _MI_TADGPHOTOS_AUTHOR;
 $modversion['credits']     = _MI_TADGPHOTOS_CREDITS;
